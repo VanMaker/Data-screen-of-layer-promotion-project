@@ -24,7 +24,7 @@ import { moduleInfo } from '@/constant/index'
 import chart from "@/views/farm/page1_Left/chart/index.vue"
 import chart2 from "@/views/farm/page1_Left/chart/index2.vue"
 // 标题
-const title = ref(["鸡场月度存栏量", "鸡场月度产蛋率"])
+const title = ref(["鸡场月度存栏量", "鸡场月度死淘率"])
 // 颜色
 const color = ref(["#f1b2b1", "#afdbf1"])
 </script>

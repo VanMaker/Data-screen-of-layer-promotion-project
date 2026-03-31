@@ -10,7 +10,7 @@
             <div class="d-flex jc-center">
               <dv-decoration-8 class="dv-dec-8"/>
               <div class="title">
-                <span class="title-text">笼养蛋鸡智能监控平台</span>
+                <span class="title-text">肉鸡智能监测平台</span>
               </div>
               <dv-decoration-8
                   class="dv-dec-8"
@@ -239,7 +239,7 @@ function showDetail(notice){
   background-color: #020308;
   width: 100%;
   height: 100%;
-  color: #eaf1ff;
+  color: #041C16;
   font-family: "Helvetica Neue", "PingFang SC", "Microsoft Yahei", Arial, sans-serif;
 }
 
@@ -247,7 +247,7 @@ function showDetail(notice){
 .title-text {
   font-size: 20px;
   font-weight: 700;
-  color: #fff;
+  color: #2ECC71;
   letter-spacing: 1px;
   text-shadow: 0 2px 8px rgba(0,0,0,0.6);
 }
@@ -263,7 +263,7 @@ function showDetail(notice){
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
   border-radius: 10px;
   box-shadow: 0 6px 18px rgba(4,12,24,0.6);
-  color: #eaf1ff;
+  color: #2ECC71;
   border: 1px solid rgba(255,255,255,0.04);
 }
 
@@ -282,13 +282,13 @@ function showDetail(notice){
 .notice-leaf {
   width:20px;
   height:20px;
-  color: #7ad0ff;
+  color: #2ECC71;
   opacity: 0.95;
 }
 .notice-top h4{
   margin:0;
   font-size: 15px;
-  color: #dff4ff;
+  color: #2ECC71;
   font-weight:700;
 }
 
@@ -298,8 +298,8 @@ function showDetail(notice){
   gap:8px;
 }
 .mark-all{
-  background: linear-gradient(90deg,#2b6cff,#1aa0ff);
-  color:#fff;
+  background: #041C16;
+  color:#2ECC71;
   border: none;
   padding:6px 12px;
   border-radius:6px;
@@ -310,8 +310,8 @@ function showDetail(notice){
 }
 .mark-all:hover{ transform: translateY(-2px); box-shadow: 0 10px 20px rgba(26,160,255,0.16); }
 .mark-all.empty{
-  background: rgba(255,255,255,0.04);
-  color: #9fb7d0;
+  background: #041C16;
+  color: #2ECC71;
   cursor: default;
   box-shadow:none;
 }
@@ -385,21 +385,21 @@ function showDetail(notice){
 }
 .notice-main-title{
   font-weight:700;
-  color:#fff;
+  color:#2ECC71;
   font-size:14px;
   display:flex;
   align-items:center;
   gap:8px;
 }
 .notice-time{
-  color:#9fb7d0;
+  color:#2ECC71;
   font-size:12px;
   white-space:nowrap;
 }
 
 /* message */
 .notice-message{
-  color:#d9ebff;
+  color:#2ECC71;
   font-size:13px;
   line-height:1.4;
   opacity:0.95;
@@ -414,7 +414,7 @@ function showDetail(notice){
 }
 .detail-btn{
   background: rgba(255,255,255,0.04);
-  color:#dff4ff;
+  color:#2ECC71;
   border:1px solid rgba(255,255,255,0.04);
   padding:6px 10px;
   border-radius:6px;
@@ -424,8 +424,8 @@ function showDetail(notice){
 .detail-btn:hover{ transform: translateY(-2px); background: rgba(255,255,255,0.06); }
 
 .ack-btn{
-  background: linear-gradient(90deg,#ff7a6b,#ff5252);
-  color:#fff;
+  background: #041C16;
+  color:#2ECC71;
   border:none;
   padding:6px 10px;
   border-radius:6px;
@@ -442,17 +442,26 @@ function showDetail(notice){
   padding:2px 8px;
   font-size:12px;
   border-radius:12px;
-  color:#06121a;
+  color:#041C16;
   font-weight:700;
 }
-.pill.high{ background: linear-gradient(90deg,#ffd9d9,#ffbdbd); color:#431212; }
-.pill.middle{ background: linear-gradient(90deg,#fff0d1,#ffd8a8); color:#453214; }
-.pill.low{ background: linear-gradient(90deg,#dfffe6,#bfffd1); color:#083216; }
+.pill.high{
+  background:#041C16;
+  color:#2ECC71;
+}
+.pill.middle{
+  background:#041C16;
+  color:#2ECC71;
+}
+.pill.low{
+  background:#041C16;
+  color:#2ECC71;
+}
 
 /* 左侧边框颜色与高风险闪烁提示 */
-.notice-item.high{ border-left-color: #ff5252; }
-.notice-item.middle{ border-left-color: #ffa502; }
-.notice-item.low{ border-left-color: #2ed573; }
+.notice-item.high{ border-left-color: #2ECC71; }
+.notice-item.middle{ border-left-color: #2ECC71; }
+.notice-item.low{ border-left-color: #2ECC71; }
 
 /* 高风险微动画吸引注意力 */
 @keyframes pulse {
@@ -483,7 +492,7 @@ function showDetail(notice){
 }
 .BigTitle h3{
   margin:0;
-  color:#eaf1ff;
+  color:#2ECC71;
   font-weight:700;
   font-size:16px;
 }
