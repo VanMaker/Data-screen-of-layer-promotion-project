@@ -167,12 +167,12 @@
                   </div>
                 </div>
 
-                <!-- 产蛋检测 -->
+                <!-- 死鸡检测 -->
                 <div class="detection-module">
                   <div class="module-header">
                     <div class="module-title">
                       <span class="module-icon">🥚</span>
-                      <span class="module-name">产蛋检测</span>
+                      <span class="module-name">死鸡检测</span>
                     </div>
                     <span class="module-status" :class="detectionData.eggLaying.status">
                       <span class="status-dot"></span>
@@ -185,7 +185,7 @@
                       <img
                           v-if="detectionData.eggLaying.image"
                           :src="detectionData. eggLaying.image"
-                          alt="产蛋检测"
+                          alt="死鸡检测"
                       />
                       <div v-else class="image-placeholder">
                         <span>📊</span>
