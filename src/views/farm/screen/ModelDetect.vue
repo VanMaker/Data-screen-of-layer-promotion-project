@@ -13,20 +13,20 @@
 
             <!-- 中间标题 -->
             <div class="title-wrapper">
-              <dv-decoration-8 class="dv-dec-8-left" :color="['#00d7e9', '#4a9eff']" />
+              <dv-decoration-8 class="dv-dec-8-left" :color="['#2ecc71', '#7bed9f']" />
               <div class="titlecontent">
-                <div class="title-text">模型检测界面</div>
-                <dv-decoration-5 class="title-decoration" :color="['#4a9eff']" />
-                <div class="title-subtitle">Robot Inspection Interface</div>
+                <div class="title-text">智能模型检测平台</div>
+                <dv-decoration-5 class="title-decoration" :color="['#2ecc71']" />
+                <div class="title-subtitle">Intelligent Model Detection Platform</div>
               </div>
-              <dv-decoration-8 class="dv-dec-8-right" :reverse="true" :color="['#00d7e9', '#4a9eff']" />
+              <dv-decoration-8 class="dv-dec-8-right" :reverse="true" :color="['#2ecc71', '#7bed9f']" />
             </div>
 
             <!-- 右侧按钮 -->
             <div class="header-right">
               <!--              <dv-decoration-10 class="dv-dec-10" :color="['#00d7e9']" />-->
               <button class="button-link" @click="goBack()">
-                <span>← 返回</span>
+                <span>← 返回首页</span>
               </button>
             </div>
           </div>
@@ -39,7 +39,7 @@
                 <div class="detection-module">
                   <div class="module-header">
                     <div class="module-title">
-                      <span class="module-icon">💀</span>
+                      <span class="module-icon">🐔</span>
                       <span class="module-name">鸡头情况检测模型</span>
                     </div>
                     <span class="module-status" :class="detectionData.deadChicken. status">
@@ -139,7 +139,7 @@
                     <!-- 左侧：图片 -->
                     <div class="module-image">
                       <img
-                          v-if="detectionData.crowding. image"
+                          v-if="detectionData.crowding.image"
                           :src="detectionData.crowding.image"
                           alt="打堆检测"
                       />
@@ -167,12 +167,12 @@
                   </div>
                 </div>
 
-                <!-- 产蛋检测 -->
+                <!-- 死鸡检测 -->
                 <div class="detection-module">
                   <div class="module-header">
                     <div class="module-title">
                       <span class="module-icon">🥚</span>
-                      <span class="module-name">产蛋检测</span>
+                      <span class="module-name">死鸡检测</span>
                     </div>
                     <span class="module-status" :class="detectionData.eggLaying.status">
                       <span class="status-dot"></span>
@@ -185,7 +185,7 @@
                       <img
                           v-if="detectionData.eggLaying.image"
                           :src="detectionData. eggLaying.image"
-                          alt="产蛋检测"
+                          alt="死鸡检测"
                       />
                       <div v-else class="image-placeholder">
                         <span>📊</span>
@@ -541,7 +541,7 @@ onUnmounted(() => {
 @import '@/assets/scss/index.scss';
 
 .Big {
-  background:  linear-gradient(to bottom, #0a1628, #0d1e35);
+  background:  linear-gradient(to bottom, #081b12, #0c2418);
   width: 100%;
   height:  100%;
   overflow: hidden;
@@ -608,9 +608,9 @@ onUnmounted(() => {
 .title-text {
   font-size:  32px;
   font-weight:  bold;
-  color: #00d7e9;
+  color: #2ecc71;
   letter-spacing: 4px;
-  text-shadow: 0 0 20px rgba(0, 215, 233, 0.6);
+  text-shadow: 0 0 20px rgba(46, 204, 113, 0.6);
   white-space: nowrap;
 }
 
@@ -621,7 +621,7 @@ onUnmounted(() => {
 
 .title-subtitle {
   font-size: 13px;
-  color: #4a9eff;
+  color: #7bed9f;
   letter-spacing: 2px;
   opacity: 0.9;
   text-transform: uppercase;
@@ -630,21 +630,21 @@ onUnmounted(() => {
 
 .button-link {
   padding: 10px 30px;
-  background: linear-gradient(135deg, #00d7e9, #4a9eff);
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
   border: none;
   border-radius: 6px;
-  color: #fff;
+  color: #ffffff;
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 0 10px rgba(0, 215, 233, 0.3);
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.35);
   letter-spacing: 1px;
 
   &:hover {
-    box-shadow: 0 0 20px rgba(0, 215, 233, 0.6);
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.6);
     transform: translateY(-2px);
-    background: linear-gradient(135deg, #4a9eff, #00d7e9);
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
   }
 
   &:active {
@@ -678,17 +678,15 @@ onUnmounted(() => {
 }
 
 .detection-module {
-  display: flex;
-  flex-direction: column;
-  border: 2px solid rgba(74, 158, 255, 0.3);
+  border: 2px solid rgba(46, 204, 113, 0.3);
   border-radius: 8px;
   overflow: hidden;
-  background: rgba(10, 22, 40, 0.6);
+  background: rgba(8, 27, 18, 0.75);
   transition: all 0.3s;
 
   &:hover {
-    border-color: #4a9eff;
-    box-shadow: 0 0 20px rgba(74, 158, 255, 0.3);
+    border-color: #2ecc71;
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.25);
     transform: translateY(-5px);
   }
 }
@@ -698,8 +696,8 @@ onUnmounted(() => {
   align-items: center;
   justify-content: space-between;
   padding: 12px 15px;
-  background: linear-gradient(135deg, rgba(74, 158, 255, 0.15), rgba(0, 215, 233, 0.1));
-  border-bottom: 1px solid rgba(74, 158, 255, 0.3);
+  background: linear-gradient(135deg, rgba(46, 204, 113, 0.15), rgba(123, 237, 159, 0.08));
+  border-bottom: 1px solid rgba(46, 204, 113, 0.3);
   flex-shrink: 0;
 }
 
@@ -716,7 +714,7 @@ onUnmounted(() => {
 
 .module-name {
   font-size: 14px;
-  color: #4a9eff;
+  color: #7bed9f;
   font-weight: bold;
   letter-spacing: 1px;
 }
@@ -785,7 +783,7 @@ onUnmounted(() => {
   border-radius: 6px;
   overflow: hidden;
   background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(74, 158, 255, 0.2);
+  border: 1px solid rgba(46, 204, 113, 0.25);
 
   img {
     width: 100%;
@@ -829,13 +827,13 @@ onUnmounted(() => {
 
 .results-title {
   font-size: 14px;
-  color: #00d7e9;
+  color: #2ecc71;
   font-weight: bold;
   text-align: center;
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(74, 158, 255, 0.3);
   letter-spacing: 2px;
-  text-shadow: 0 0 10px rgba(0, 215, 233, 0.5);
+  text-shadow: 0 0 10px rgba(46, 204, 113, 0.45);
 }
 
 .result-item {
@@ -856,16 +854,16 @@ onUnmounted(() => {
 
 .result-label {
   font-size: 11px;
-  color: #4a9eff;
+  color: #7bed9f;
   letter-spacing: 1px;
   opacity: 0.8;
 }
 
 .result-value {
   font-size: 16px;
-  color: #00d7e9;
+  color: #2ecc71;
   font-weight: bold;
-  text-shadow: 0 0 10px rgba(0, 215, 233, 0.5);
+  text-shadow: 0 0 10px rgba(46, 204, 113, 0.4);
 
   &.update-time {
     font-size: 12px;
@@ -915,6 +913,7 @@ onUnmounted(() => {
 
   .module-results {
     flex:  0 0 auto;
+    border: 1px solid rgba(46, 204, 113, 0.25);
   }
 }
 </style>

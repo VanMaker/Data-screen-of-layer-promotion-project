@@ -6,55 +6,47 @@
         <div v-else class="host-body">
           <!-- 第一行 - 标题区域 -->
           <div class="header-section">
-            <!-- 左侧装饰 -->
-            <div class="header-left">
-              <!--              <dv-decoration-10 class="dv-dec-10" : color="['#00d7e9']" />-->
-            </div>
+            <div class="header-left"></div>
 
-            <!-- 中间标题 -->
             <div class="title-wrapper">
-              <dv-decoration-8 class="dv-dec-8-left" :color="['#00d7e9', '#4a9eff']" />
+              <dv-decoration-8 class="dv-dec-8-left" :color="['#2ecc71', '#7bed9f']" />
               <div class="titlecontent">
                 <div class="title-text">机器人巡检界面</div>
-                <dv-decoration-5 class="title-decoration" :color="['#4a9eff']" />
+                <dv-decoration-5 class="title-decoration" :color="['#2ecc71']" />
                 <div class="title-subtitle">Robot Inspection Interface</div>
               </div>
-              <dv-decoration-8 class="dv-dec-8-right" :reverse="true" :color="['#00d7e9', '#4a9eff']" />
+              <dv-decoration-8 class="dv-dec-8-right" :reverse="true" :color="['#2ecc71', '#7bed9f']" />
             </div>
 
-            <!-- 右侧按钮 -->
             <div class="header-right">
-              <!--              <dv-decoration-10 class="dv-dec-10" :color="['#00d7e9']" />-->
               <button class="button-link" @click="goBack()">
-                <span>← 返回</span>
+                <span>← 返回首页</span>
               </button>
             </div>
           </div>
 
           <!-- 第二行 - 笼位信息区域 -->
           <div class="info-section">
-            <dv-border-box-8 :reverse="true" :color="['#00d7e9', '#4a9eff']">
+            <dv-border-box-8 :reverse="true" :color="['#2ecc71', '#7bed9f']">
               <div class="info-container">
-                <!-- 位置信息 -->
-                <div class="location-info">
-                  <div class="info-header">
-                    <!--                    <dv-decoration-3 style="width: 500px; height: 30px;" :color="['#00d7e9']" />-->
-                    <span class="header-title">当前位置</span>
-                  </div>
-                  <div class="location-items">
-                    <div class="location-item">
-                      <div class="location-icon">📍</div>
-                      <div class="location-detail">
-                        <span class="location-label">列和行信息</span>
-                        <span class="location-value">第{{ locationData.column }}列 第{{ locationData.row }}行</span>
-                      </div>
+                <div class="info-header">
+                  <span class="header-title">当前位置</span>
+                </div>
+
+                <div class="location-items">
+                  <div class="location-item">
+                    <div class="location-icon">📍</div>
+                    <div class="location-detail">
+                      <span class="location-label">列和行信息</span>
+                      <span class="location-value">第{{ locationData.column }}列 第{{ locationData.row }}行</span>
                     </div>
-                    <div class="location-item">
-                      <div class="location-icon">🏠</div>
-                      <div class="location-detail">
-                        <span class="location-label">舍</span>
-                        <span class="location-value">{{ locationData.house }}</span>
-                      </div>
+                  </div>
+
+                  <div class="location-item">
+                    <div class="location-icon">🏠</div>
+                    <div class="location-detail">
+                      <span class="location-label">舍</span>
+                      <span class="location-value">{{ locationData.house }}</span>
                     </div>
                   </div>
                 </div>
@@ -62,11 +54,11 @@
             </dv-border-box-8>
           </div>
 
-          <!-- 第三行 - 摄像头区域 (2行2列) -->
+          <!-- 第三行 - 摄像头区域 -->
           <div class="camera-section">
-            <dv-border-box-12>
+            <dv-border-box-12 :color="['#2ecc71', '#7bed9f']">
               <div class="camera-grid">
-                <!-- 摄像头1 - 左上 -->
+                <!-- 摄像头1 -->
                 <div class="camera-box">
                   <div class="camera-header">
                     <span class="camera-number">01</span>
@@ -91,7 +83,7 @@
                   </div>
                 </div>
 
-                <!-- 摄像头2 - 右上 -->
+                <!-- 摄像头2 -->
                 <div class="camera-box">
                   <div class="camera-header">
                     <span class="camera-number">02</span>
@@ -116,7 +108,7 @@
                   </div>
                 </div>
 
-                <!-- 摄像头3 - 左下 -->
+                <!-- 摄像头3 -->
                 <div class="camera-box">
                   <div class="camera-header">
                     <span class="camera-number">03</span>
@@ -141,7 +133,7 @@
                   </div>
                 </div>
 
-                <!-- 摄像头4 - 右下 -->
+                <!-- 摄像头4 -->
                 <div class="camera-box">
                   <div class="camera-header">
                     <span class="camera-number">04</span>
@@ -447,17 +439,29 @@ onUnmounted(() => {
 <style lang="scss" scoped>
 @import '@/assets/scss/index.scss';
 
+$bg-top: #081b12;
+$bg-bottom: #0c2418;
+$panel-bg: rgba(8, 27, 18, 0.78);
+$panel-bg-light: rgba(46, 204, 113, 0.07);
+$border-color: rgba(46, 204, 113, 0.28);
+$border-strong: rgba(46, 204, 113, 0.55);
+$primary: #2ecc71;
+$secondary: #7bed9f;
+$text-main: #d9ffe9;
+$text-sub: #9fe8bf;
+$shadow-green: rgba(46, 204, 113, 0.18);
+
 .Big {
-  background: linear-gradient(to bottom, #0a1628, #0d1e35);
+  background: linear-gradient(to bottom, $bg-top, $bg-bottom);
   width: 100%;
-  height:  100%;
+  height: 100%;
   overflow: hidden;
 }
 
 .host-body {
   height: 100%;
-  display:  flex;
-  flex-direction:  column;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ========== 头部区域 ========== */
@@ -465,9 +469,9 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: 300px 1fr 300px;
   align-items: center;
-  padding: 10px 30px; // 减少顶部padding
+  padding: 10px 30px;
   gap: 30px;
-  min-height: 70px; // 减少高度
+  min-height: 70px;
   flex-shrink: 0;
 }
 
@@ -483,11 +487,6 @@ onUnmounted(() => {
   align-items: flex-end;
   justify-content: center;
   gap: 12px;
-}
-
-.dv-dec-10 {
-  width: 300px;
-  height: 8px;
 }
 
 .title-wrapper {
@@ -513,11 +512,11 @@ onUnmounted(() => {
 }
 
 .title-text {
-  font-size:  28px; // 稍微减小
+  font-size: 28px;
   font-weight: bold;
-  color: #00d7e9;
+  color: $primary;
   letter-spacing: 4px;
-  text-shadow: 0 0 20px rgba(0, 215, 233, 0.6);
+  text-shadow: 0 0 18px rgba(46, 204, 113, 0.45);
   white-space: nowrap;
 }
 
@@ -527,31 +526,31 @@ onUnmounted(() => {
 }
 
 .title-subtitle {
-  font-size: 12px; // 稍微减小
-  color: #4a9eff;
+  font-size: 12px;
+  color: $secondary;
   letter-spacing: 2px;
-  opacity: 0.9;
+  opacity: 0.92;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .button-link {
-  padding: 8px 25px; // 减少padding
-  background: linear-gradient(135deg, #00d7e9, #4a9eff);
+  padding: 8px 25px;
+  background: linear-gradient(135deg, $primary, #27ae60);
   border: none;
   border-radius: 6px;
-  color: #fff;
+  color: #ffffff;
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 0 10px rgba(0, 215, 233, 0.3);
+  box-shadow: 0 0 12px rgba(46, 204, 113, 0.28);
   letter-spacing: 1px;
 
   &:hover {
-    box-shadow: 0 0 20px rgba(0, 215, 233, 0.6);
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.55);
     transform: translateY(-2px);
-    background: linear-gradient(135deg, #4a9eff, #00d7e9);
+    background: linear-gradient(135deg, #27ae60, $primary);
   }
 
   &:active {
@@ -565,16 +564,16 @@ onUnmounted(() => {
 
 /* ========== 笼位信息区域 ========== */
 .info-section {
-  padding: 0 30px 10px; // 减少底部padding
+  padding: 0 30px 10px;
   flex-shrink: 0;
-  height: 200px; // 减少高度
+  height: 200px;
 }
 
 .info-container {
-  padding: 15px 30px; // 减少padding
+  padding: 15px 30px;
   height: 100%;
-  display:  flex;
-  flex-direction:  column;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
 }
 
@@ -588,24 +587,24 @@ onUnmounted(() => {
     top: -8px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 14px; // 减小字体
-    color: #00d7e9;
+    font-size: 14px;
+    color: $primary;
     font-weight: bold;
     letter-spacing: 3px;
-    background: linear-gradient(to bottom, #0a1628, #0d1e35);
+    background: linear-gradient(to bottom, $bg-top, $bg-bottom);
     padding: 0 20px;
     white-space: nowrap;
     z-index: 2;
+    text-shadow: 0 0 10px rgba(46, 204, 113, 0.32);
   }
 }
 
-/* 笼位信息横向一行布局 */
 .location-items {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 80px; // 减少间距
-  flex:  1;
+  gap: 80px;
+  flex: 1;
   padding: 0 30px;
 }
 
@@ -613,10 +612,10 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 20px; // 减少padding
-  background: linear-gradient(135deg, rgba(0, 215, 233, 0.05), rgba(74, 158, 255, 0.05));
+  padding: 8px 20px;
+  background: linear-gradient(135deg, rgba(46, 204, 113, 0.08), rgba(123, 237, 159, 0.04));
   border-radius: 8px;
-  border: 1px solid rgba(0, 215, 233, 0.25);
+  border: 1px solid rgba(46, 204, 113, 0.24);
   transition: all 0.3s;
   position: relative;
   overflow: hidden;
@@ -625,36 +624,36 @@ onUnmounted(() => {
     content: '';
     position: absolute;
     left: 0;
-    top:  50%;
+    top: 50%;
     transform: translateY(-50%);
     width: 3px;
     height: 60%;
-    background: linear-gradient(to bottom, transparent, #00d7e9, transparent);
+    background: linear-gradient(to bottom, transparent, $primary, transparent);
     opacity: 0;
     transition: opacity 0.3s;
   }
 
   &:hover {
-    background: linear-gradient(135deg, rgba(0, 215, 233, 0.15), rgba(74, 158, 255, 0.1));
-    border-color: #00d7e9;
-    box-shadow: 0 0 25px rgba(0, 215, 233, 0.4);
-    transform: scale(1.05);
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.14), rgba(123, 237, 159, 0.08));
+    border-color: $primary;
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.18);
+    transform: scale(1.04);
 
     &::before {
       opacity: 1;
     }
 
     .location-icon {
-      transform: scale(1.1);
+      transform: scale(1.08);
     }
   }
 }
 
 .location-icon {
-  font-size: 24px; // 减小图标
+  font-size: 24px;
   line-height: 1;
   transition: transform 0.3s;
-  filter: drop-shadow(0 0 8px rgba(0, 215, 233, 0.6));
+  filter: drop-shadow(0 0 8px rgba(46, 204, 113, 0.45));
 }
 
 .location-detail {
@@ -664,8 +663,8 @@ onUnmounted(() => {
 }
 
 .location-label {
-  font-size: 13px; // 减小字体
-  color: #4a9eff;
+  font-size: 13px;
+  color: $text-sub;
   letter-spacing: 1px;
   font-weight: 500;
   min-width: 30px;
@@ -677,45 +676,45 @@ onUnmounted(() => {
 }
 
 .location-value {
-  font-size: 20px; // 减小字体
-  color: #00d7e9;
+  font-size: 20px;
+  color: $primary;
   font-weight: bold;
-  text-shadow: 0 0 15px rgba(0, 215, 233, 0.6);
+  text-shadow: 0 0 12px rgba(46, 204, 113, 0.35);
   letter-spacing: 2px;
 }
 
 /* ========== 摄像头区域 ========== */
 .camera-section {
-  flex:  1;
-  padding: 0 30px 20px; // 减少底部padding
+  flex: 1;
+  padding: 0 30px 20px;
   min-height: 0;
   overflow: hidden;
 }
 
 .camera-grid {
-  padding: 15px; // 减少padding
+  padding: 15px;
   height: 100%;
-  display:  grid;
+  display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(2, 1fr);
-  gap: 15px; // 减少间距
+  gap: 15px;
 }
 
 .camera-box {
   display: flex;
   flex-direction: column;
-  border: 2px solid rgba(0, 215, 233, 0.3);
+  border: 2px solid $border-color;
   border-radius: 8px;
   overflow: hidden;
-  background: rgba(10, 22, 40, 0.6);
+  background: $panel-bg;
   transition: all 0.3s;
   min-height: 0;
 
   &:hover {
-    border-color: #00d7e9;
-    box-shadow:  0 0 20px rgba(0, 215, 233, 0.3);
-    transform: scale(1.02);
-    z-index: 10; // 提升层级，避免被遮挡
+    border-color: $border-strong;
+    box-shadow: 0 0 20px $shadow-green;
+    transform: scale(1.015);
+    z-index: 10;
   }
 }
 
@@ -723,26 +722,27 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 12px; // 减少padding
-  background: rgba(0, 215, 233, 0.1);
-  border-bottom: 1px solid rgba(0, 215, 233, 0.3);
+  padding: 8px 12px;
+  background: linear-gradient(135deg, rgba(46, 204, 113, 0.14), rgba(123, 237, 159, 0.06));
+  border-bottom: 1px solid rgba(46, 204, 113, 0.25);
   flex-shrink: 0;
 }
 
 .camera-number {
-  font-size: 14px; // 减小字体
+  font-size: 14px;
   font-weight: bold;
-  color: #00d7e9;
-  background: rgba(0, 215, 233, 0.2);
+  color: $primary;
+  background: rgba(46, 204, 113, 0.12);
   padding: 3px 8px;
   border-radius: 4px;
-  border: 1px solid #00d7e9;
+  border: 1px solid rgba(46, 204, 113, 0.45);
+  box-shadow: inset 0 0 8px rgba(46, 204, 113, 0.12);
 }
 
 .camera-name {
-  flex:  1;
-  font-size: 13px; // 减小字体
-  color: #4a9eff;
+  flex: 1;
+  font-size: 13px;
+  color: $secondary;
   letter-spacing: 1px;
   font-weight: bold;
 }
@@ -752,34 +752,34 @@ onUnmounted(() => {
   align-items: center;
   gap: 5px;
   padding: 3px 8px;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.35);
   border-radius: 4px;
-  font-size: 11px; // 减小字体
+  font-size: 11px;
 
   &.online {
-    color: #00d7e9;
-    border:  1px solid rgba(0, 215, 233, 0.3);
+    color: #52c41a;
+    border: 1px solid rgba(82, 196, 26, 0.3);
   }
 
   &.offline {
-    color: #ff4757;
-    border: 1px solid rgba(255, 71, 87, 0.3);
+    color: #ff7875;
+    border: 1px solid rgba(255, 120, 117, 0.28);
   }
 }
 
 .status-dot {
   width: 7px;
   height: 7px;
-  border-radius:  50%;
+  border-radius: 50%;
 
   .online & {
-    background: #00d7e9;
-    box-shadow: 0 0 10px #00d7e9;
+    background: #52c41a;
+    box-shadow: 0 0 10px #52c41a;
     animation: blink 2s infinite;
   }
 
   .offline & {
-    background: #ff4757;
+    background: #ff7875;
   }
 }
 
@@ -792,12 +792,13 @@ onUnmounted(() => {
   flex: 1;
   position: relative;
   min-height: 0;
-  background: rgba(10, 22, 40, 0.8);
+  background: rgba(5, 16, 12, 0.72);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 5px; // 减少padding，让图片更大
+  padding: 5px;
+  border-top: 1px solid rgba(46, 204, 113, 0.08);
 }
 
 .camera-image {
@@ -805,28 +806,26 @@ onUnmounted(() => {
   max-height: 100%;
   width: auto;
   height: auto;
-  object-fit: contain; // 完整显示图片
+  object-fit: contain;
   border-radius: 4px;
-
-  // 针对640×480的图片，优先按宽度适配
-  // 如果容器宽度允许，图片会以实际尺寸或等比缩放显示
 }
 
 .camera-placeholder {
   width: 100%;
-  height:  100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 15px;
-  background: rgba(10, 22, 40, 0.9);
+  background: rgba(7, 20, 16, 0.85);
 }
 
 .placeholder-icon {
   font-size: 64px;
-  opacity: 0.3;
+  opacity: 0.25;
   animation: pulse 2s infinite;
+  color: $secondary;
 }
 
 @keyframes pulse {
@@ -835,10 +834,10 @@ onUnmounted(() => {
 }
 
 .camera-placeholder span {
-  color: #4a9eff;
+  color: $text-sub;
   font-size: 14px;
   letter-spacing: 1px;
-  opacity: 0.7;
+  opacity: 0.78;
 }
 
 /* ========== 响应式 ========== */
@@ -955,12 +954,10 @@ onUnmounted(() => {
   }
 }
 
-/* 特殊优化：确保640×480图片完整显示 */
 @media screen and (min-width: 1920px) {
   .camera-image {
-    // 在大屏幕上，可以设置最大宽度，让图片不会过大
     max-width: 640px;
-    max-height:  480px;
+    max-height: 480px;
   }
 }
 </style>
