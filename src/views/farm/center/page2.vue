@@ -6,7 +6,7 @@
         <div class="widget">
           <div class="widget-header">
             <span class="widget-icon">🐔</span>
-            <span class="widget-title">蛋鸡存栏量</span>
+            <span class="widget-title">肉鸡存栏量</span>
           </div>
           <div class="widget-body">
             <span class="widget-number">23</span>
@@ -18,7 +18,7 @@
         <div class="widget">
           <div class="widget-header">
             <span class="widget-icon">🥚</span>
-            <span class="widget-title">蛋鸡实时产蛋量</span>
+            <span class="widget-title">肉鸡实时产蛋量</span>
           </div>
           <div class="widget-body">
             <span class="widget-number piglet">78</span>

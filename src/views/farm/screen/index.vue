@@ -6,18 +6,18 @@
         <div v-else class="host-body">
           <!--        第一行-->
           <div class="d-flex jc-center">
-            <dv-decoration-10 class="dv-dec-10"/>
+            <dv-decoration-10 class="dv-dec-10" :color="['#2ECC71', '#2ECC71']"/>
             <div class="d-flex jc-center">
-              <dv-decoration-8 class="dv-dec-8"/>
+              <dv-decoration-8 class="dv-dec-8" :color="['#2ECC71', '#2ECC71']"/>
               <div class="title">
-                <span class="title-text">笼养蛋鸡智能监控平台</span>
+                <span class="title-text">肉鸡智能监测平台</span>
               </div>
               <dv-decoration-8
                   class="dv-dec-8"
-                  :reverse="true"/>
+                  :reverse="true"  :color="['#2ECC71', '#2ECC71']"/>
             </div>
             <div style="display: flex;flex-direction: column;align-items: end;justify-content:space-between;width: 33%">
-              <dv-decoration-10 class="dv-dec-10-s"/>
+              <dv-decoration-10 class="dv-dec-10-s" :color="['#2ECC71', '#2ECC71']" />
             </div>
           </div>
 
@@ -26,7 +26,7 @@
             <div class="content-box">
               <!-- 左边 -->
               <div class="box-inner3">
-                <dv-border-box-12>
+                <dv-border-box-12 :color="['#2ECC71','#2ECC71']" backgroundColor="#041C16">
                   <!-- 月度结算-->
                   <PageLeft1 />
                 </dv-border-box-12>
@@ -38,7 +38,7 @@
               </div>
               <!-- 右边-->
               <div class="box-inner3">
-                <dv-border-box-13>
+                <dv-border-box-13 :color="['#2ECC71','#2ECC71']" backgroundColor="#041C16">
                   <!--   分娩公告-->
                   <!-- 新增：风险提示业务公告 -->
                   <div class="notice-container">
@@ -95,11 +95,11 @@
             <div class="content-bot">
 
               <div class="content-bot-title BigTitle">
-                <dv-decoration-6 style="width:300px;height:30px;" />
+                <dv-decoration-6 :color="['#2ECC71', '#2ECC71']" style="width:300px;height:30px;" />
                 <h3>鸡舍情况</h3>
-                <dv-decoration-6 style="width:300px;height:30px;" />
+                <dv-decoration-6 :color="['#2ECC71', '#2ECC71']" style="width:300px;height:30px;" />
               </div>
-              <dv-border-box-10>
+              <dv-border-box-10 :color="['#2ECC71', '#2ECC71']" backgroundColor="#041C16">
                 <div class="content-bottom" >
                   <bottom
                       v-for="(sty, index) in pigsties"
@@ -236,20 +236,20 @@ function showDetail(notice){
 
 /* 整体背景调整 */
 .Big{
-  background-color: #020308;
+  background-color: #041C16;
   width: 100%;
   height: 100%;
-  color: #eaf1ff;
-  font-family: "Helvetica Neue", "PingFang SC", "Microsoft Yahei", Arial, sans-serif;
+  color: #2ECC71;
+  font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
 }
 
 /* 标题区微调 */
 .title-text {
   font-size: 20px;
   font-weight: 700;
-  color: #fff;
+  color: #ffffff;
   letter-spacing: 1px;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  text-shadow: 0 2px 8px rgba(255,255,255,0.6);
 }
 
 /* 内容区间距 */
@@ -260,216 +260,138 @@ function showDetail(notice){
 /* 右侧公告容器样式 */
 .notice-container{
   padding: 14px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  background: #041C16;
   border-radius: 10px;
-  box-shadow: 0 6px 18px rgba(4,12,24,0.6);
-  color: #eaf1ff;
-  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: none;
+  color: #ffffff;
+  border: 1px solid #2ECC71;
 }
 
-/* 顶部行 */
-.notice-top{
-  display:flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-.notice-title-row {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
 .notice-leaf {
-  width:20px;
-  height:20px;
-  color: #7ad0ff;
+  width: 20px;
+  height: 20px;
+  color: #ff9c2f;
   opacity: 0.95;
 }
+
 .notice-top h4{
-  margin:0;
+  margin: 0;
   font-size: 15px;
-  color: #dff4ff;
-  font-weight:700;
+  color: #ff9c2f;
+  font-weight: 700;
 }
 
-/* 控制按钮 */
-.notice-controls {
-  display:flex;
-  gap:8px;
+.notice-main-title{
+  font-weight: 700;
+  color: #ff9c2f;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
+
+.notice-time{
+  color: #ffffff;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.notice-message{
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0.95;
+}
+
 .mark-all{
-  background: linear-gradient(90deg,#2b6cff,#1aa0ff);
-  color:#fff;
-  border: none;
-  padding:6px 12px;
-  border-radius:6px;
-  cursor:pointer;
-  font-weight:600;
-  box-shadow: 0 6px 14px rgba(26,160,255,0.12);
+  background: #041C16;
+  color: #ffffff;
+  border: 1px solid #2ECC71;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: none;
   transition: transform .14s ease, box-shadow .14s ease, opacity .14s;
 }
-.mark-all:hover{ transform: translateY(-2px); box-shadow: 0 10px 20px rgba(26,160,255,0.16); }
+
+.mark-all:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.18);
+}
+
 .mark-all.empty{
-  background: rgba(255,255,255,0.04);
-  color: #9fb7d0;
+  background: #041C16;
+  color: #ffffff;
   cursor: default;
-  box-shadow:none;
+  box-shadow: none;
+  border: 1px solid #2ECC71;
 }
 
-/* 列表滚动区 */
-.notice-list{
-  list-style:none;
-  margin:0;
-  padding:0;
-  max-height: 280px;
-  overflow:auto;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-
-/* 自定义滚动条 */
-.notice-list::-webkit-scrollbar { height:8px; width:8px; }
-.notice-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius:6px; }
-.notice-list::-webkit-scrollbar-track { background: transparent; }
-
-/* 每条公告卡片 */
-.notice-item{
-  background: rgba(255,255,255,0.02);
-  padding:12px;
-  border-radius:8px;
-  display:block;
-  transition: transform .15s ease, box-shadow .15s ease, background .15s;
-  border-left: 4px solid transparent;
-  overflow: hidden;
-}
-.notice-item:hover{
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(2,8,22,0.6);
-  background: rgba(255,255,255,0.028);
-}
-
-/* 内部行布局 */
-.notice-row{
-  display:flex;
-  gap:12px;
-}
-.notice-left{
-  width:52px;
-  display:flex;
-  align-items:flex-start;
-  justify-content:center;
-}
-.icon-wrap{
-  width:44px;
-  height:44px;
-  border-radius:8px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background: rgba(255,255,255,0.02);
-  box-shadow: inset 0 -6px 12px rgba(0,0,0,0.12);
-  font-size:20px;
-}
-.notice-main{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.meta-line{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-.notice-main-title{
-  font-weight:700;
-  color:#fff;
-  font-size:14px;
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-.notice-time{
-  color:#9fb7d0;
-  font-size:12px;
-  white-space:nowrap;
-}
-
-/* message */
-.notice-message{
-  color:#d9ebff;
-  font-size:13px;
-  line-height:1.4;
-  opacity:0.95;
-}
-
-/* 操作按钮 */
-.notice-actions{
-  display:flex;
-  gap:8px;
-  justify-content:flex-end;
-  margin-top:2px;
-}
 .detail-btn{
-  background: rgba(255,255,255,0.04);
-  color:#dff4ff;
-  border:1px solid rgba(255,255,255,0.04);
-  padding:6px 10px;
-  border-radius:6px;
-  cursor:pointer;
+  background: #041C16;
+  color: #ffffff;
+  border: 1px solid #2ECC71;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
   transition: background .12s ease, transform .12s;
 }
-.detail-btn:hover{ transform: translateY(-2px); background: rgba(255,255,255,0.06); }
+
+.detail-btn:hover{
+  transform: translateY(-2px);
+  background: #0a2a22;
+}
 
 .ack-btn{
-  background: linear-gradient(90deg,#ff7a6b,#ff5252);
-  color:#fff;
-  border:none;
-  padding:6px 10px;
-  border-radius:6px;
-  cursor:pointer;
-  font-weight:700;
+  background: #041C16;
+  color: #ffffff;
+  border: 1px solid #2ECC71;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
   transition: transform .12s, box-shadow .12s;
 }
-.ack-btn:hover{ transform: translateY(-2px); box-shadow: 0 10px 18px rgba(255,82,82,0.14); }
 
-/* 等级颜色 Pill */
+.ack-btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.18);
+}
+
 .pill{
-  display:inline-block;
-  margin-left:8px;
-  padding:2px 8px;
-  font-size:12px;
-  border-radius:12px;
-  color:#06121a;
-  font-weight:700;
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+  border-radius: 12px;
+  color: #ffffff;
+  font-weight: 700;
+  background: #041C16;
+  border: 1px solid #2ECC71;
 }
-.pill.high{ background: linear-gradient(90deg,#ffd9d9,#ffbdbd); color:#431212; }
-.pill.middle{ background: linear-gradient(90deg,#fff0d1,#ffd8a8); color:#453214; }
-.pill.low{ background: linear-gradient(90deg,#dfffe6,#bfffd1); color:#083216; }
 
-/* 左侧边框颜色与高风险闪烁提示 */
-.notice-item.high{ border-left-color: #ff5252; }
-.notice-item.middle{ border-left-color: #ffa502; }
-.notice-item.low{ border-left-color: #2ed573; }
-
-/* 高风险微动画吸引注意力 */
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(255,82,82,0.12); }
-  70% { box-shadow: 0 0 0 8px rgba(255,82,82,0); }
-  100% { box-shadow: 0 0 0 0 rgba(255,82,82,0); }
+.pill.high,
+.pill.middle,
+.pill.low{
+  background: #041C16;
+  color: #ffffff;
 }
-.notice-item.high .icon-wrap{ animation: pulse 2.2s infinite; border-radius:10px; }
 
-/* 无公告占位 */
+.notice-item.high,
+.notice-item.middle,
+.notice-item.low{
+  border-left-color: #2ECC71;
+}
+
 .no-notice{
-  color: #9fb7d0;
+  color: #ffffff;
   padding: 18px 0;
-  text-align:center;
-  background: rgba(255,255,255,0.01);
-  border-radius:6px;
-  font-size:13px;
+  text-align: center;
+  background: #041C16;
+  border-radius: 6px;
+  font-size: 13px;
+  border: 1px solid #2ECC71;
 }
 
 /* 调整鸡舍标题行 */
@@ -483,8 +405,15 @@ function showDetail(notice){
 }
 .BigTitle h3{
   margin:0;
-  color:#eaf1ff;
+  color:#2ECC71;
   font-weight:700;
   font-size:16px;
+}
+:deep(#index),
+:deep(.bg),
+:deep(.host-body) {
+  background: #041C16 !important;
+  background-image: none !important;
+  color: #2ECC71 !important;
 }
 </style>

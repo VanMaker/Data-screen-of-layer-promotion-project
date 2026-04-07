@@ -147,21 +147,22 @@ $box-width: 100%;
     padding: 12px;
     font-size: 1.3em;
     font-weight: bold;
-    color: #4da6ff;
+    color: #ffffff;
     text-align: center;
-    background: linear-gradient(135deg, rgba(0, 120, 255, 0.15), rgba(0, 120, 255, 0.05));
-    border: none; /* ✅ 去掉边框 */
+    background: #041C16;
+    border: 1px solid #2ECC71;
     border-radius: 6px;
     cursor: pointer;
-    text-shadow: 0 0 6px rgba(0, 120, 255, 0.8);
+    text-shadow: none;
     transition: all 0.3s ease;
 
     &:hover {
-      color: #fff;
-      background: linear-gradient(135deg, rgba(0, 120, 255, 0.35), rgba(0, 120, 255, 0.15));
-      box-shadow: 0 0 15px rgba(0, 120, 255, 0.6);
+      color: #ffffff;
+      background: #0a2a22;
+      box-shadow: 0 0 12px rgba(46, 204, 113, 0.2);
     }
   }
+
 
   /* 子卡片 - 只保留背景+阴影 */
   .s-card {
@@ -170,36 +171,40 @@ $box-width: 100%;
     max-width: 48%;
     border-radius: 10px;
     padding: 12px;
-    background: rgba(0, 40, 80, 0.5);
-    box-shadow: inset 0 0 10px rgba(0, 150, 255, 0.25);
+    background: #d9f7e2;
+    border: 1px solid #9fe3b2;
+    box-shadow: inset 0 0 10px rgba(76, 175, 80, 0.12);
     text-align: center;
     box-sizing: border-box;
   }
 
   /* 产蛋量卡片 */
   .piglet {
-    background: rgba(30, 60, 120, 0.5);
-    box-shadow: inset 0 0 12px rgba(100, 180, 255, 0.25);
+    background: #c8f2d3;
+    border: 1px solid #9fe3b2;
+    box-shadow: inset 0 0 12px rgba(76, 175, 80, 0.15);
   }
+
 
   /* 标题 */
   .card-header {
     font-size: 0.9em;
     font-weight: bold;
-    color: #00eaff;
+    color: #145c2b;
     padding-bottom: 6px;
   }
 
   /* 内容数字 */
   .s-card-body {
-    font-size: 1rem;
+    font-size: 1em;
     font-weight: bold;
-    color: #fff;
-    text-shadow: 0 0 8px rgba(0, 200, 255, 0.9);
+    color: #145c2b;
+    text-shadow: none;
   }
 
   .counter {
     font-size: 1.8em;
+    color: #145c2b;
   }
 
 }
