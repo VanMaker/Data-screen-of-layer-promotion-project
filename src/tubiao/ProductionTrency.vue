@@ -13,15 +13,44 @@ const props = defineProps({
   cdata: {
     type: Object,
     default: () => ({
-      date: ['01-08', '01-09', '01-10', '01-11', '01-12', '01-13', '01-14'],
-      eggRate: [92.1, 92.1, 92.1, 92.1, 92.1, 92.1, 92.1], // 产蛋率 (%)
-      eggWeight: [65.7, 65.7, 65.7, 65.7, 65.7, 65.7, 65.7] // 蛋重 (g)
+      date: ['01-08', '01-09', '01-10', '01-11', '01-12', '16-13', '03-14'],
+      Deadrate: [10, 12, 8, 15, 9, 11, 12] // 死淘数量 (只)
     })
   }
 })
 
 const chartRef = ref(null)
 let chartInstance = null
+
+// 生成当前系统时间的最近 7 天日期（MM-DD）
+const getLast7Days = () => {
+  const dates = []
+  const today = new Date()
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today)
+    d.setDate(today.getDate() - i-1)
+    const month = String(d.getMonth() + 1).padStart(2, '0')
+    const day = String(d.getDate()).padStart(2, '0')
+    dates.push(`${month}-${day}`)
+  }
+  return dates
+}
+
+// 对某个固定日期生成稳定的死淘数量 (0~6)
+const getDeadnumForDate = (dateString) => {
+  let hash = 0
+  for (let i = 0; i < dateString.length; i++) {
+    hash = (hash * 31 + dateString.charCodeAt(i)) % 100000
+  }
+  const rand = (hash * 9301 + 49297) % 233280
+  return rand % 7
+}
+
+// 生成最近7天死淘数据
+const getDailyDeadnum = () => {
+  const dates = getLast7Days()
+  return dates.map(date => getDeadnumForDate(date))
+}
 
 /**
  * 更新图表
@@ -43,7 +72,7 @@ const updateChart = () => {
         color: '#d0e5ff',
         fontSize: 13
       },
-      data: ['产蛋率', '蛋重']
+      data: ['死淘数量']
     },
 
     grid: {
@@ -68,7 +97,7 @@ const updateChart = () => {
       formatter: params => {
         let result = `${params[0]. axisValue}<br/>`
         params.forEach(p => {
-          const unit = p.seriesName === '产蛋率' ? '%' : 'g'
+          const unit = p.seriesName === '死淘数量' ? '只' : ''
           result += `${p.marker}${p.seriesName}：${p.value}${unit}<br/>`
         })
         return result
@@ -77,7 +106,7 @@ const updateChart = () => {
 
     xAxis: {
       type: 'category',
-      data: props.cdata.date,
+      data: getLast7Days(),
       axisLine: {
         lineStyle: { color: '#2d6ebd' }
       },
@@ -91,14 +120,14 @@ const updateChart = () => {
     yAxis:  [
       {
         type: 'value',
-        name: '产蛋率(%)',
+        name: '死淘数量(只)',
         nameTextStyle: {
           color:  '#d0e5ff',
           fontSize: 12
         },
         min: 0,
-        max: 100,
-        interval: 20,
+        max: 6,
+        interval: 1,
         axisLine: { show: false },
         axisLabel: {
           color: '#d0e5ff',
@@ -111,66 +140,27 @@ const updateChart = () => {
             type: 'dashed'
           }
         }
-      },
-      {
-        type:  'value',
-        name:  '蛋重(g)',
-        nameTextStyle: {
-          color: '#d0e5ff',
-          fontSize: 12
-        },
-        min: 0,
-        max: 100,
-        interval: 20,
-        axisLine: { show: false },
-        axisLabel: {
-          color: '#d0e5ff',
-          fontSize: 13
-        },
-        splitLine: {
-          show:  false
-        }
       }
     ],
 
     series: [
       {
-        name: '产蛋率',
+        name: '死淘数量',
         type:  'bar',
         yAxisIndex: 0,
-        data: props.cdata. eggRate?. map(item => item * 1) || [],
+        data: getDailyDeadnum(),
         barWidth: 18,
         itemStyle: {
           color: '#7CB342',
           borderRadius: [4, 4, 0, 0]
         },
         label: {
-          show: false,
+          show: true,
           position: 'top',
           color: '#ffffff',
           fontSize: 11,
           fontWeight: 'bold',
-          formatter: '{c}%'
-        }
-      },
-      {
-        name: '蛋重',
-        type:  'bar',
-        yAxisIndex: 1,
-        data: props.cdata.eggWeight,
-        barWidth: 18,
-        itemStyle: {
-          color: '#FFA726',
-          borderRadius: [4, 4, 0, 0]
-        },
-        label: {
-          show: true,
-          position: 'inside',
-          color: '#ffffff',
-          fontSize: 11,
-          fontWeight: 'bold',
-          formatter: '{c}g',
-          offset: [0, 15]
+          formatter: '{c}只'
         }
       }
     ]
@@ -199,4 +189,4 @@ onMounted(() => {
 onUnmounted(() => {
   chartInstance && chartInstance.dispose()
 })
-</script>
+</script> 

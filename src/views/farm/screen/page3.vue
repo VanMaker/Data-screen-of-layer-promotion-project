@@ -6,17 +6,17 @@
         <div v-else class="host-body">
           <!-- 第一行 -->
           <div class="d-flex jc-center">
-            <dv-decoration-10 class="dv-dec-10" :color="['#00d7e9']" />
+            <dv-decoration-10 class="dv-dec-10" :color="['#2ecc71']" />
             <div class="d-flex jc-center">
-              <dv-decoration-8 class="dv-dec-8" :color="['#00d7e9', '#4a9eff']" />
+              <dv-decoration-8 class="dv-dec-8" :color="['#2ecc71', '#27ae60']" />
               <div class="titlecontent">
                 <div class="title-text">家禽健康智能监测系统</div>
                 <div class="title-subtitle">Poultry Health Intelligent Monitoring System</div>
               </div>
-              <dv-decoration-8 class="dv-dec-8" :reverse="true" :color="['#00d7e9', '#4a9eff']" />
+              <dv-decoration-8 class="dv-dec-8" :reverse="true" :color="['#2ecc71', '#27ae60']" />
             </div>
             <div style="display: flex;flex-direction: column;align-items: end;justify-content: space-between;width: 33.3%">
-              <dv-decoration-10 class="dv-dec-10-s" :color="['#00d7e9']"/>
+              <dv-decoration-10 class="dv-dec-10-s" :color="['#00e94a']"/>
               <div class="buttonStyle">
                 <button class="button-link" @click="goRobot()">机器人监测</button>
                 <button class="button-link" @click="goModel()">模型检测</button>
@@ -49,11 +49,11 @@
                           <div class="card-value">{{enviroScore.abnoramlVoice}}%</div>
                           <div class="card-score">得分 {{enviroScore.abnoramlVoiceScore}}</div>
                         </div>
-                        <div class="stat-card card-cyan">
+                        <!-- <div class="stat-card card-cyan">
                           <div class="card-label">死淘率</div>
                           <div class="card-value">{{enviroScore.Deadrate}}%</div>
                           <div class="card-score">得分 {{enviroScore.DeadrateScore}}</div>
-                        </div>
+                        </div> -->
                         <div class="stat-card card-orange">
                           <div class="card-label">异常粪便</div>
                           <div class="card-value">{{enviroScore.abFenbian}}%</div>
@@ -69,11 +69,11 @@
                           <div class="card-value">{{enviroScore.zhadui}}%</div>
                           <div class="card-score">得分 {{enviroScore.zhaduiScore}}</div>
                         </div>
-                        <div class="stat-card card-orange">
+                        <!-- <div class="stat-card card-orange">
                           <div class="card-label">鸡冠情况</div>
                           <div class="card-value">{{enviroScore.jiguan}}%</div>
                           <div class="card-score">得分 {{enviroScore.jiguanScore}}</div>
-                        </div>
+                        </div> -->
                       </div>
                     </div>
                   </dv-border-box-8>
@@ -104,7 +104,7 @@
 
               <!-- 中间 -->
               <div class="boxcenter-light2">
-                <dv-border-box-13 :color="['#4a9eff', '#00d7e9']">
+                <dv-border-box-13 :color="['#2ecc71', '#00ffc3']">
                 <div class="total-score-area">
                   <div class="score-title"  @click="getTotalScore()"><span class="score-total">健康总得分:</span> <span class="score-main">{{score.total}}</span></div>
                   <div class="score-chart">
@@ -116,7 +116,7 @@
 
                 <!-- 监测指标 - 简化版 -->
                 <div class="panel-box">
-                  <dv-border-box-13 :color="['#4a9eff', '#00d7e9']">
+                  <dv-border-box-13 :color="['#27ae60', '#2ecc71']">
                     <div class="box-content">
                       <!-- 简化后的标题 - 只有左侧装饰 -->
 <!--                      <div class="box-title-wrapper monitor-title">-->
@@ -173,7 +173,7 @@
                         </div>
                       </div>
                       <div class="sub-title">
-                        <dv-decoration-6 class="sub-title-decoration" :color="['#4a9eff']" :dur="2" />
+                        <dv-decoration-6 class="sub-title-decoration" :color="['#27ae60']" :dur="2" />
                         <span class="spanmargin">历史环境信息</span>
                       </div>
                       <div class="chart-container">
@@ -200,22 +200,22 @@
                       </div>
                       <div class="stat-cards">
                         <div class="stat-card card-green">
-                          <div class="card-label">产量</div>
-                          <div class="card-value">{{enviroScore.productionrate}}%</div>
-                          <div class="card-score">得分 {{enviroScore.productioinrateScore}}</div>
+                          <div class="card-label">死淘率</div>
+                          <div class="card-value">{{enviroScore.Deadrate}}%</div>
+                          <div class="card-score">得分 {{enviroScore.DeadrateScore}}</div>
                         </div>
                         <div class="stat-card card-yellow">
-                          <div class="card-label">平均重量</div>
-                          <div class="card-value">{{enviroScore.avgweight}}g</div>
-                          <div class="card-score">得分 {{enviroScore.avgweightScore}}</div>
+                          <div class="card-label">死淘数量</div>
+                          <div class="card-value">{{enviroScore.Deadnum}}只</div>
+                          <div class="card-score">得分 {{enviroScore.DeadnumScore}}</div>
                         </div>
                       </div>
                       <div class="sub-title">
-                        <dv-decoration-6 class="sub-title-decoration" :color="['#4a9eff']" :dur="2" />
-                        <span class="spanmargin">历史生产信息</span>
+                        <dv-decoration-6 class="sub-title-decoration" :color="['#27ae60']" :dur="2" />
+                        <span class="spanmargin">历史死淘信息</span>
                       </div>
                       <div class="chart-container">
-                        <ProductionTrency :cdata="eggProdcutioin"/>
+                        <ProductionTrency :cdata="deadrate"/>
                       </div>
                     </div>
                   </dv-border-box-8>
@@ -247,7 +247,7 @@
                         </div>
                       </div>
                       <div class="sub-title">
-                        <dv-decoration-6 class="sub-title-decoration" :color="['#4a9eff']" :dur="2" />
+                        <dv-decoration-6 class="sub-title-decoration" :color="['#27ae60']" :dur="2" />
                         <span class="spanmargin">历史行为表现</span>
                       </div>
                       <div class="chart-container">
@@ -306,7 +306,7 @@ const score = ref({
 })
 
 const enviroScore = ref({
-  temp:'56',
+  temp:'23',
   tempScore:'90',
   humidity:'8',
   humidityScore:'90',
@@ -314,21 +314,26 @@ const enviroScore = ref({
   co2Score:'100',
   nh3:'342',
   nh3Score:'100',
-  productionrate:'89.4',
-  productioinrateScore:'99',
+  productionrate:'95',
+  productioinrateScore:'95',
   avgweight:'56.7',
   avgweightScore:'56.7',
   Feed:'12,4',
   FeedScore:'100',
   water:'34',
   waterScore:'100',
-  abnoramlVoice:'33.3%',
-  abnoramlVoiceScore:'100',
-  abFenbian:'23%',
-  abFenbianScore:'23',
-  Deadrate:'34.5',
-  DeadrateScore:'34.5',
-
+  abnoramlVoice:'9.6',
+  abnoramlVoiceScore:'96',
+  abFenbian:'8',
+  abFenbianScore:'93',
+  Deadrate:'0.2',
+  DeadrateScore:'95',
+  Deadnum:'3',
+  DeadnumScore:'95',
+  comb:'10',
+  combScore:'90',
+  zhadui:'12',
+  zhaduiScore:'89',
 })
 //8个图表的信息数据
 const abvoice = ref(); //异常音频
@@ -360,7 +365,7 @@ const getVoiceAllArea = ()=>{
 
 
 // 颜色
-const decorationColors = ['#568aea', '#000000']
+const decorationColors = ['#deea56', '#000000']
 // 加载标识
 const loading = ref(true);
 
@@ -394,7 +399,7 @@ const getData = async () => {
     ]); // ⚠️ 这里应该是 ) 而不是 ),
     //
     // // 格式化数据
-    enviroScore.value = await infomationHealth(params)
+    // enviroScore.value = await infomationHealth(params)
     score.value = await HealthScore(params);
     abvoice.value = formatChartData(voice);
     console.log(abvoice.value);
@@ -462,12 +467,12 @@ const timeInfo = reactive({
 
 // 周数据
 const weekData = ref([
-  { date: '09-09', value: 75 },
-  { date: '09-10', value: 72 },
-  { date: '09-11', value: 78 },
-  { date: '09-12', value: 76 },
-  { date: '09-13', value: 74 },
-  { date: '09-14', value: 79 },
+  { date: '04-15', value: 75 },
+  { date: '04-16', value: 72 },
+  { date: '04-17', value: 78 },
+  { date: '04-18', value: 76 },
+  { date: '04-19', value: 74 },
+  { date: '04-20', value: 79 },
   { date: '今天', value: 77.77 },
 ])
 
@@ -535,7 +540,7 @@ const goBack = () => {
 @import '@/assets/scss/index.scss';
 
 .Big{
-  background: linear-gradient(to bottom, #0a1628, #0d1e35);
+  background: linear-gradient(to bottom, #062115, #0a3a24);
   width: 100%;
   height:  100%;
 }
@@ -566,15 +571,15 @@ const goBack = () => {
 .title-text{
   font-size:  30px;
   font-weight:  bold;
-  color: #00d7e9;
+  color: #2ecc71;
   letter-spacing: 2px;
-  text-shadow: 0 0 10px rgba(0, 215, 233, 0.5);
+  text-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
   margin-bottom: 5px;
 }
 
 .title-subtitle{
   font-size: 12px;
-  color: #4a9eff;
+  color: #a2d5ab;
   letter-spacing: 1px;
   opacity: 0.9;
 }
@@ -606,7 +611,7 @@ const goBack = () => {
           rgba(74, 158, 255, 0.05) 100%);
       padding: 10px 15px;
       border-radius: 0 8px 8px 0;
-      border-left: 3px solid #00d7e9;
+      border-left: 3px solid #2ecc71;
       box-shadow: 0 0 15px rgba(0, 215, 233, 0.2);
     }
   }
@@ -626,9 +631,9 @@ const goBack = () => {
   gap: 8px;
   font-size:  15px;
   font-weight:  bold;
-  color: #4a9eff;
+  color: #27ae60;
   padding-bottom: 8px;
-  border-bottom: 2px solid rgba(0, 215, 233, 0.3);
+  border-bottom: 2px solid rgba(0, 148, 233, 0.3);
   flex:  1;
   position: relative;
 
@@ -639,8 +644,8 @@ const goBack = () => {
     left:  0;
     width: 60px;
     height: 2px;
-    background: linear-gradient(to right, #00d7e9, transparent);
-    box-shadow: 0 0 8px #00d7e9;
+    background: linear-gradient(to right, #2ecc71, transparent);
+    box-shadow:0 0 8px #2ecc71;
     animation: titleLineMove 2s ease-in-out infinite;
   }
 
@@ -715,7 +720,7 @@ const goBack = () => {
   color: #7ec7ff;
   margin:  5px 0 10px;
   padding-left: 10px;
-  border-left:  3px solid #4a9eff;
+  border-left:  3px solid #27ae60;
   position: relative;
 
   .sub-title-decoration {
@@ -775,7 +780,7 @@ const goBack = () => {
 
 .stat-cardsOne {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);  /* ✅ 明确3列 */
+  grid-template-columns: repeat(2, 1fr);  /* ✅ 明确2列 */
   grid-template-rows: repeat(2, 1fr);     /* ✅ 明确2行 */
   gap: 12px;
 }
@@ -785,49 +790,49 @@ const goBack = () => {
   border-radius: 6px;
   text-align:  center;
   border: 1px solid;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgb(23, 178, 234);
   transition: all 0.3s;
 }
 
 .stat-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0, 215, 233, 0.4);
+  box-shadow: 0 5px 15px rgba(233, 0, 113, 0.4);
 }
 
 .card-blue {
-  border-color: #00d7e9;
-  background: linear-gradient(135deg, rgba(0, 215, 233, 0.1), rgba(0, 215, 233, 0.05));
+  border-color: #2ecc71;
+  background: linear-gradient(135deg, rgba(0, 255, 195, 0.1), rgba(0, 255, 195, 0.05));
 }
 
 .card-cyan {
-  border-color: #4a9eff;
-  background: linear-gradient(135deg, rgba(74, 158, 255, 0.1), rgba(74, 158, 255, 0.05));
+  border-color: #2ecc71;
+  background: linear-gradient(135deg, rgba(0, 255, 195, 0.1), rgba(0, 255, 195, 0.05));
 }
 
 .card-orange {
-  border-color: #ff8a00;
-  background: linear-gradient(135deg, rgba(255, 138, 0, 0.1), rgba(255, 138, 0, 0.05));
+  border-color: #2ecc71;
+  background: linear-gradient(135deg, rgba(0, 255, 195, 0.1), rgba(0, 255, 195, 0.05));
 }
 
 .card-green {
-  border-color: #8bc34a;
-  background: linear-gradient(135deg, rgba(139, 195, 74, 0.1), rgba(139, 195, 74, 0.05));
+  border-color: #2ecc71;
+  background: linear-gradient(135deg, rgba(0, 255, 195, 0.1), rgba(0, 255, 195, 0.05));
 }
 
 .card-yellow {
-  border-color: #ffc107;
-  background:  linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 193, 7, 0.05));
+  border-color: #2ecc71;
+  background:  linear-gradient(135deg, rgba(0, 255, 195, 0.1), rgba(0, 255, 195, 0.05));
 }
 
 .card-label {
-  font-size: 13px;
+  font-size: 16px;
   color: #7ec7ff;
   margin-bottom: 8px;
 }
 
 .card-value {
   font-size: 18px;
-  color: #00d7e9;
+  color: #c7512d;
   margin-bottom: 5px;
 }
 
@@ -857,7 +862,7 @@ const goBack = () => {
 }
 
 .header-score .value {
-  color: #00d7e9;
+  color: #2ecc71;
   font-weight: bold;
   font-size: 18px;
 }
@@ -878,7 +883,7 @@ const goBack = () => {
 .score-title {
   padding-top: 10px;
   font-size: 16px;
-  color: #4a9eff;
+  color: #27ae60;
   justify-self: center;  // 让盒子在 grid 单元格中水平居中
   margin-top: 5px;
 }
@@ -907,7 +912,7 @@ const goBack = () => {
   padding: 15px;
   border-radius: 6px;
   text-align: center;
-  border: 1px solid #4a9eff;
+  border: 1px solid #27ae60;
   background: linear-gradient(135deg, rgba(74, 158, 255, 0.1), rgba(74, 158, 255, 0.05));
   transition: all 0.3s;
 }
@@ -926,7 +931,7 @@ const goBack = () => {
 .behavior-value {
   font-size: 20px;
   font-weight: bold;
-  color: #00d7e9;
+  color: #2ecc71;
   margin-bottom: 5px;
 }
 
@@ -948,8 +953,8 @@ const goBack = () => {
   padding: 15px;
   border-radius: 6px;
   text-align: center;
-  border: 1px solid #00d7e9;
-  background: linear-gradient(135deg, rgba(0, 215, 233, 0.1), rgba(0, 215, 233, 0.05));
+  border: 1px solid #27ae60;
+  background: linear-gradient(135deg, rgba(39, 174, 96, 0.15), rgba(39, 174, 96, 0.05));
   transition: all 0.3s;
 }
 
@@ -967,7 +972,7 @@ const goBack = () => {
 .env-value {
   font-size: 24px;
   font-weight:  bold;
-  color: #00d7e9;
+  color: #00ffc3;
   margin-bottom: 5px;
 }
 
@@ -992,7 +997,7 @@ const goBack = () => {
 }
 
 .score-total {
-  color: #00d7e9;
+  color: #2ecc71;
   font-weight: bold;
   font-size: 30px;
   text-shadow:

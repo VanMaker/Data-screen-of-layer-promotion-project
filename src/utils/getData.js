@@ -3,19 +3,38 @@ export const formatChartData = (data) => {
 
     const result = {};
 
+    // ✅ 动态生成最近7天的日期（从今天往前推）
+    const generateLast7Days = () => {
+        const dates = [];
+        const today = new Date();
+        
+        for (let i = 6; i >= 0; i--) {
+            const date = new Date(today);
+            date.setDate(today.getDate() - i-1);
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            dates.push(`${month}-${day}`);
+        }
+        
+        return dates;
+    };
+
     Object.keys(data).forEach(key => {
         if (!Array.isArray(data[key])) {
             result[key] = data[key];
             return;
         }
 
-        // ✅ 对所有数组字段进行反转
         const arr = data[key];
 
-        // ✅ 只对 date 字段进行格式化（截取月-日部分），其他字段数组直接反转
-        result[key] = key === 'date'
-            ? arr.map(date => date?.slice(5) || date)  // 2026-01-22 → 01-22
-            : arr.reverse();  // 反转其他数组
+        // ✅ 对 date 字段：使用动态生成的最近7天日期
+        if (key === 'date') {
+            result[key] = generateLast7Days();
+        } 
+        // ✅ 对其他数组字段进行反转（保持与日期顺序一致）
+        else {
+            result[key] = [...arr].reverse();
+        }
     });
 
     return result;
