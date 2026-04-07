@@ -42,7 +42,8 @@ export const BehaviorHealth = ({ farmId, houseId }) => {
         method: 'get',
         params: { farmId, houseId }
     })
-}
+
+} 
 
 export const TotalHealth = ({ farmId, houseId }) => {
     return service1({

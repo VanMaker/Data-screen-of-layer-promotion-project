@@ -15,9 +15,9 @@ const props = defineProps({
     default: () => ({
       date: ['09-09', '09-10', '09-11', '09-12', '09-13', '09-14', '09-15'],
       mortality: [28.88, 19.84, 19.86, 24.33, 23.39, 22.54, 23.98], // 死淘率
-      piling: [15.2, 18.5, 12.3, 20.1, 17.8, 16.4, 19.2],           // 打堆率
+      piling: [66, 18.5, 12.3, 20.1, 17.8, 16.4, 19.2],           // 打堆率
       gaping:  [8.5, 12.3, 9.7, 14.2, 11.8, 10.5, 13.6],             // 张口率
-      comb: [20, 20, 20, 21, 22, 23, 24]              // 鸡冠状况
+      comb: [50, 20, 60, 21, 22, 10, 24]              // 鸡冠状况
     })
   },
   title: {
@@ -63,7 +63,7 @@ const updateChart = () => {
         fontSize: 12,
         fontWeight: '500'
       },
-      data: ['死淘率', '打堆率', '张口率', '鸡冠状况'] // ✅ 添加鸡冠状况
+      data: ['打堆率', '张口率', '鸡冠状况'] // ✅ 添加鸡冠状况
     },
 
     grid: {
@@ -162,48 +162,48 @@ const updateChart = () => {
 
     series: [
       // 死淘率
-      {
-        name: '死淘率',
-        type: 'line',
-        data: props.cdata.mortality,
-        smooth: true,
-        symbol: 'circle',
-        symbolSize: 7,
-        lineStyle: {
-          width: 3,
-          color: '#FF4757',
-          shadowColor: 'rgba(255, 71, 87, 0.5)',
-          shadowBlur: 10
-        },
-        itemStyle: {
-          color: '#FF4757',
-          borderColor:  '#fff',
-          borderWidth: 2,
-          shadowColor: 'rgba(255, 71, 87, 0.6)',
-          shadowBlur: 8
-        },
-        label:  {
-          show: false,
-          position: 'top',
-          color: '#FF4757',
-          fontSize: 11,
-          fontWeight: 'bold',
-          formatter: '{c}%'
-        },
-        emphasis:  {
-          scale: true,
-          itemStyle: {
-            shadowBlur: 15,
-            shadowColor: 'rgba(255, 71, 87, 0.8)'
-          }
-        },
-        areaStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color:  'rgba(255, 71, 87, 0.3)' },
-            { offset:  1, color: 'rgba(255, 71, 87, 0.05)' }
-          ])
-        }
-      },
+      // {
+      //   name: '死淘率',
+      //   type: 'line',
+      //   data: props.cdata.mortality,
+      //   smooth: true,
+      //   symbol: 'circle',
+      //   symbolSize: 7,
+      //   lineStyle: {
+      //     width: 3,
+      //     color: '#FF4757',
+      //     shadowColor: 'rgba(255, 71, 87, 0.5)',
+      //     shadowBlur: 10
+      //   },
+      //   itemStyle: {
+      //     color: '#FF4757',
+      //     borderColor:  '#fff',
+      //     borderWidth: 2,
+      //     shadowColor: 'rgba(255, 71, 87, 0.6)',
+      //     shadowBlur: 8
+      //   },
+      //   label:  {
+      //     show: false,
+      //     position: 'top',
+      //     color: '#FF4757',
+      //     fontSize: 11,
+      //     fontWeight: 'bold',
+      //     formatter: '{c}%'
+      //   },
+      //   emphasis:  {
+      //     scale: true,
+      //     itemStyle: {
+      //       shadowBlur: 15,
+      //       shadowColor: 'rgba(255, 71, 87, 0.8)'
+      //     }
+      //   },
+      //   areaStyle: {
+      //     color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+      //       { offset: 0, color:  'rgba(255, 71, 87, 0.3)' },
+      //       { offset:  1, color: 'rgba(255, 71, 87, 0.05)' }
+      //     ])
+      //   }
+      // },
       // 打堆率
       {
         name: '打堆率',

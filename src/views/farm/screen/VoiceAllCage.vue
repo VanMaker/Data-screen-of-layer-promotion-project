@@ -13,7 +13,7 @@
             <div class="title-wrapper">
               <dv-decoration-8 class="dv-dec-8-left" :color="['#00d7e9', '#4a9eff']" />
               <div class="titlecontent">
-                <div class="title-text">异常检测界面</div>
+                <div class="title-text">异常检测66666666666666界面</div>
                 <dv-decoration-5 class="title-decoration" :color="['#4a9eff']" />
                 <div class="title-subtitle">Abnormal Detection Interface</div>
               </div>

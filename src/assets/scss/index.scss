@@ -10,7 +10,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   transform-origin: left top;
-  background-color:#020308;
+  background-color:#072ef2;
   .bg {
     width: 100%;
     height: 100%;
@@ -27,7 +27,7 @@
     padding: 16px 16px 0 16px;
     background-size: cover;
     background-position: center center;
-    background:  linear-gradient(to bottom, #0a1628, #0d1e35);
+    background:  linear-gradient(to bottom, #14231E, #14231E);
   }
   .host-body {
     .dv-dec-10,
@@ -76,7 +76,7 @@
     }
     .react-r-s,
     .react-l-s {
-      background-color: #0f1325;
+      background-color: #15595e;
     }
 
     // 平行四边形
@@ -97,7 +97,7 @@
         top: 0;
         height: 50px;
         width: 50px;
-        background-color: #0f1325;
+        background-color: #15595e;
         transform: skewX(45deg);
       }
 
