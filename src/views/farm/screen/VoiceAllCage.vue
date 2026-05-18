@@ -13,7 +13,7 @@
             <div class="title-wrapper">
               <dv-decoration-8 class="dv-dec-8-left" :color="['#00d7e9', '#4a9eff']" />
               <div class="titlecontent">
-                <div class="title-text">异常检测66666666666666界面</div>
+                <div class="title-text">异常检测界面</div>
                 <dv-decoration-5 class="title-decoration" :color="['#4a9eff']" />
                 <div class="title-subtitle">Abnormal Detection Interface</div>
               </div>
@@ -109,15 +109,16 @@
                     <div class="device-content">
                       <div class="image-wrapper">
                         <img
-                            v-if="device. imageUrl"
+                            v-if="device.imageUrl"
                             :src="device.imageUrl"
                             alt="粪便检测图片"
                             class="detection-image"
-                            @click="handleImageClick(device. imageUrl, index)"
+                            @click="handleImageClick(device.imageUrl, index)"
                         />
                         <div v-else class="image-placeholder">
                           <span class="placeholder-icon">📸</span>
                           <span class="placeholder-text">暂无图片</span>
+<!--                              <img src="@/assets/images/feces1.jpeg" alt="暂无图片" class="detection-image placeholder-image" />-->
                         </div>
                       </div>
                     </div>
@@ -194,40 +195,45 @@ const audioDevices = ref([
   }
 ])
 
+import defaultFecesImg1 from '@/assets/images/feces2.jpeg'
+import defaultFecesImg2 from '@/assets/images/feces1.jpeg'
+import defaultFecesImg3 from '@/assets/images/feces3.png'
+import defaultFecesImg4 from '@/assets/images/feces4.png'
+
 // 粪便检测设备数据（4个设备）
 const fecesDevices = ref([
   {
-    area: '1舍1列',
-    imageUrl: '', // 图片URL，为空则显示占位符
+    area: '1舍1层',
+    imageUrl: defaultFecesImg1,
     result: {
-      type:  '23.5%',
+      type:  '12.2%',
     }
   },
   {
-    area:  '1舍2列',
-    imageUrl: '',
-    captureTime: '2024-01-20 10:28:15',
+    area:  '1舍2层',
+    imageUrl: defaultFecesImg2,
+    captureTime: '2026-05-15 13:28:15',
     imageSize:  '1920x1080',
     result: {
-      type:  '23.5%',
+      type:  '5.7%',
     }
   },
   {
-    area: '1舍3列',
-    imageUrl: '',
-    captureTime: '2024-01-20 10:30:45',
+    area: '1舍3层',
+    imageUrl: defaultFecesImg3,
+    captureTime: '2026-05-15 13:30:45',
     imageSize:  '1920x1080',
     result: {
-      type:  '23.5%',
+      type:  '10.4%',
     }
   },
   {
-    area: '1舍4列',
-    imageUrl: '',
-    captureTime: '2024-01-20 10:32:20',
+    area: '1舍4层',
+    imageUrl: defaultFecesImg4,
+    captureTime: '2026-05-15 13:32:20',
     imageSize: '1920x1080',
     result: {
-      type:  '23.5%',
+      type:  '25.3%',
     }
   }
 ])

@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite'
 import path from 'path'
 import createVitePlugins from './vite/plugins'
+import vue from '@vitejs/plugin-vue'
 
 const baseUrl = 'http://localhost:5199' // 后端接口
 const otherUrl ='http://121.199.0.105:10031'
