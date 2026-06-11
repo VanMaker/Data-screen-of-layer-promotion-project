@@ -203,10 +203,11 @@ const loading = ref(true)
 const houseId = ref(1)
 let refreshTimer = null
 
+import myCameraImage from '@/assets/images/layer2.jpeg'
 // 摄像头数据
 const cameraData = reactive({
   camera1: { image: '', status: 'offline', layer: 1, loading: false, imageUrl: '' },
-  camera2: { image: '', status: 'offline', layer: 2, loading: false, imageUrl: '' },
+  camera2: { image: '', status: 'offline', layer: 2, loading: false, imageUrl: myCameraImage },
   camera3: { image: '', status: 'offline', layer: 3, loading: false, imageUrl: '' },
   camera4: { image:  '', status: 'offline', layer: 4, loading: false, imageUrl: '' }
 })

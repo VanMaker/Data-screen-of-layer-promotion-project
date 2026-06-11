@@ -31,6 +31,7 @@
           <!-- 主要内容区域 -->
           <div class="content-wrapper">
             <!-- 第一部分：异常音频检测 -->
+            <!-- 异常音频检测 -->
             <div class="detection-section">
               <dv-border-box-12 class="section-container">
                 <div class="section-header">
@@ -40,37 +41,23 @@
                 </div>
 
                 <div class="devices-grid">
-                  <!-- 音频检测设备卡片 -->
                   <div
                       v-for="(device, index) in audioDevices"
                       :key="`audio-${index}`"
                       class="device-card"
-                      :class="`status-${device.result.status}`"
                   >
-                    <!-- 设备头部 -->
                     <div class="device-header">
                       <div class="device-number">设备 {{ index + 1 }}</div>
                       <div class="device-area">{{ device.area }}</div>
                     </div>
 
-                    <!-- 音频播放器 -->
                     <div class="device-content">
-
-                      <div class="audio-player-wrapper">
-                        <audio
-                            v-if="device.audioUrl"
-                            :src="device.audioUrl"
-                            controls
-                            class="audio-player"
-                        ></audio>
-                        <div v-else class="audio-placeholder">
-                          <span class="placeholder-icon">🎧</span>
-                          <span class="placeholder-text">暂无音频</span>
-                        </div>
+                      <div class="image-placeholder">
+                        <span class="placeholder-icon">🎧</span>
+                        <span class="placeholder-text">待上传音频</span>
                       </div>
                     </div>
 
-                    <!-- 检测信息 -->
                     <div class="device-info">
                       <div class="info-row">
                         <span class="info-label">异常咳嗽次数</span>
@@ -97,7 +84,6 @@
                       v-for="(device, index) in fecesDevices"
                       :key="`feces-${index}`"
                       class="device-card"
-                      :class="`status-${device.result.status}`"
                   >
                     <!-- 设备头部 -->
                     <div class="device-header">
@@ -105,20 +91,33 @@
                       <div class="device-area">{{ device.area }}</div>
                     </div>
 
-                    <!-- 检测图片 -->
+                    <!-- 检测图片轮播 -->
                     <div class="device-content">
                       <div class="image-wrapper">
-                        <img
-                            v-if="device.imageUrl"
-                            :src="device.imageUrl"
-                            alt="粪便检测图片"
-                            class="detection-image"
-                            @click="handleImageClick(device.imageUrl, index)"
-                        />
+                        <swiper
+                            v-if="device.items && device.items.length"
+                            :modules="[Autoplay]"
+                            :loop="true"
+                            :autoplay="{ delay: 1500, disableOnInteraction: false }"
+                            @slideChange="(swiper) => currentIndex[index] = swiper.realIndex"
+                            class="image-swiper"
+                        >
+                          <swiper-slide
+                              v-for="(item, imgIndex) in device.items"
+                              :key="imgIndex"
+                          >
+                            <img
+                                :src="item.img"
+                                alt="粪便检测图片"
+                                class="detection-image"
+                                @click="handleImageClick(item.img, index)"
+                            />
+                          </swiper-slide>
+                        </swiper>
+
                         <div v-else class="image-placeholder">
                           <span class="placeholder-icon">📸</span>
                           <span class="placeholder-text">暂无图片</span>
-<!--                              <img src="@/assets/images/feces1.jpeg" alt="暂无图片" class="detection-image placeholder-image" />-->
                         </div>
                       </div>
                     </div>
@@ -127,10 +126,15 @@
                     <div class="device-info">
                       <div class="info-row">
                         <span class="info-label">异常粪便占比</span>
-                        <span class="info-value">{{ device.result.type }}</span>
+                        <span class="info-value">
+                          {{
+                            device.items[currentIndex[index]]
+                                ? device.items[currentIndex[index]].value
+                                : '--'
+                          }}
+                        </span>
                       </div>
                     </div>
-
                   </div>
                 </div>
               </dv-border-box-12>
@@ -146,10 +150,17 @@
 import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import { formatTime } from '@/utils/index'
 import { WEEK } from '@/constant/index'
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import { Autoplay } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/autoplay'
+
 import useDraw from '@/utils/useDraw'
 
 // 加载标识
 const loading = ref(true)
+
+
 
 // 时间内容
 const timeInfo = reactive({
@@ -166,7 +177,7 @@ const audioDevices = ref([
     audioUrl: '', // 音频文件URL，为空���显示占位符
     duration: '00:15',
     result: {
-      type: '23',
+      type: '0',
     }
   },
   {
@@ -174,7 +185,7 @@ const audioDevices = ref([
     audioUrl: '', // 音频文件URL，为空���显示占位符
     duration: '00:15',
     result: {
-      type: '23',
+      type: '0',
     }
   },
   {
@@ -182,7 +193,7 @@ const audioDevices = ref([
     audioUrl: '', // 音频文件URL，为空���显示占位符
     duration: '00:15',
     result: {
-      type: '23',
+      type: '0',
     }
   },
   {
@@ -190,7 +201,7 @@ const audioDevices = ref([
     audioUrl: '', // 音频文件URL，为空���显示占位符
     duration: '00:15',
     result: {
-      type: '23',
+      type: '0',
     }
   }
 ])
@@ -199,44 +210,241 @@ import defaultFecesImg1 from '@/assets/images/feces2.jpeg'
 import defaultFecesImg2 from '@/assets/images/feces1.jpeg'
 import defaultFecesImg3 from '@/assets/images/feces3.png'
 import defaultFecesImg4 from '@/assets/images/feces4.png'
+// 设备1
+import f0_0 from '@/assets/images/frames0/frame_0000.jpg'
+import f0_1 from '@/assets/images/frames0/frame_0001.jpg'
+import f0_2 from '@/assets/images/frames0/frame_0002.jpg'
+import f0_3 from '@/assets/images/frames0/frame_0003.jpg'
+import f0_4 from '@/assets/images/frames0/frame_0004.jpg'
+import f0_5 from '@/assets/images/frames0/frame_0005.jpg'
+
+// 设备2
+import f1_0 from '@/assets/images/frames1/frame_0001.jpg'
+import f1_1 from '@/assets/images/frames1/frame_0002.jpg'
+import f1_2 from '@/assets/images/frames1/frame_0003.jpg'
+import f1_3 from '@/assets/images/frames1/frame_0004.jpg'
+import f1_4 from '@/assets/images/frames1/frame_0005.jpg'
+import f1_5 from '@/assets/images/frames1/frame_0006.jpg'
+
+
+// 设备3
+import f2_0 from '@/assets/images/frames2/frame_0000.jpg'
+import f2_1 from '@/assets/images/frames2/frame_0002.jpg'
+import f2_2 from '@/assets/images/frames2/frame_0003.jpg'
+import f2_3 from '@/assets/images/frames2/frame_0004.jpg'
+import f2_4 from '@/assets/images/frames2/frame_0005.jpg'
+import f2_5 from '@/assets/images/frames2/frame_0006.jpg'
+
+// 设备4
+import f3_0 from '@/assets/images/frames3/frame_0001.jpg'
+import f3_1 from '@/assets/images/frames3/frame_0002.jpg'
+import f3_2 from '@/assets/images/frames3/frame_0003.jpg'
+import f3_3 from '@/assets/images/frames3/frame_0004.jpg'
+import f3_4 from '@/assets/images/frames3/frame_0005.jpg'
+import f3_5 from '@/assets/images/frames3/frame_0006.jpg'
+import SwiperCore from "swiper";
+
+
+// 启用 autoplay 插件
+// SwiperCore.use([Autoplay])
 
 // 粪便检测设备数据（4个设备）
+// 每个设备多张图片
+// const fecesDevices = ref([
+//   {
+//     area: '1舍1层',
+//     imageUrls: [
+//       require('@/assets/images/frames0/frame_0000.jpg'),
+//       require('@/assets/images/frames0/frame_0001.jpg'),
+//       require('@/assets/images/frames0/frame_0002.jpg'),
+//       require('@/assets/images/frames0/frame_0003.jpg'),
+//       require('@/assets/images/frames0/frame_0004.jpg'),
+//       require('@/assets/images/frames0/frame_0005.jpg'),
+//     ],
+//     result: { type: '12.2%' }
+//   },
+//   {
+//     area: '1舍2层',
+//     imageUrls: [
+//       require('@/assets/images/frames1/frame_0001.jpg'),
+//       require('@/assets/images/frames1/frame_0002.jpg'),
+//       require('@/assets/images/frames1/frame_0003.jpg'),
+//       require('@/assets/images/frames1/frame_0004.jpg'),
+//       require('@/assets/images/frames1/frame_0005.jpg'),
+//       require('@/assets/images/frames1/frame_0006.jpg'),
+//       require('@/assets/images/frames1/frame_0007.jpg'),
+//       require('@/assets/images/frames1/frame_0008.jpg'),
+//       require('@/assets/images/frames1/frame_0009.jpg'),
+//       require('@/assets/images/frames1/frame_0010.jpg'),
+//     ],
+//     result: { type: '5.7%' }
+//   },
+//   {
+//     area: '1舍3层',
+//     imageUrls: [
+//       require('@/assets/images/frames2/frame_0000.jpg'),
+//       require('@/assets/images/frames2/frame_0002.jpg'),
+//       require('@/assets/images/frames2/frame_0003.jpg'),
+//       require('@/assets/images/frames2/frame_0004.jpg'),
+//       require('@/assets/images/frames2/frame_0005.jpg'),
+//       require('@/assets/images/frames2/frame_0006.jpg'),
+//       require('@/assets/images/frames2/frame_0007.jpg'),
+//       require('@/assets/images/frames2/frame_0008.jpg'),
+//       require('@/assets/images/frames2/frame_0009.jpg'),
+//       require('@/assets/images/frames2/frame_0010.jpg'),
+//       require('@/assets/images/frames2/frame_0011.jpg'),
+//       require('@/assets/images/frames2/frame_0012.jpg'),
+//       require('@/assets/images/frames2/frame_0013.jpg'),
+//       require('@/assets/images/frames2/frame_0014.jpg'),
+//       require('@/assets/images/frames2/frame_0015.jpg'),
+//       require('@/assets/images/frames2/frame_0016.jpg'),
+//     ],
+//     result: { type: '10.4%' }
+//   },
+//   {
+//     area: '1舍4层',
+//     imageUrls: [
+//       require('@/assets/images/frames3/frame_0000.jpg'),
+//       require('@/assets/images/frames3/frame_0001.jpg'),
+//       require('@/assets/images/frames3/frame_0002.jpg'),
+//       require('@/assets/images/frames3/frame_0003.jpg'),
+//       require('@/assets/images/frames3/frame_0004.jpg'),
+//       require('@/assets/images/frames3/frame_0005.jpg'),
+//       require('@/assets/images/frames3/frame_0006.jpg'),
+//       require('@/assets/images/frames3/frame_0007.jpg'),
+//       require('@/assets/images/frames3/frame_0008.jpg'),
+//       require('@/assets/images/frames3/frame_0009.jpg'),
+//     ],
+//     result: { type: '25.3%' }
+//   }
+// ])
 const fecesDevices = ref([
   {
     area: '1舍1层',
-    imageUrl: defaultFecesImg1,
-    result: {
-      type:  '12.2%',
-    }
+    items: [
+      {
+        img: f0_0,
+        value: '5.7%'
+      },
+      {
+        img: f0_1,
+        value: '8.2%'
+      },
+      {
+        img: f0_2,
+        value: '6.1%'
+      },
+      {
+        img: f0_3,
+        value: '5.9%'
+      },
+      {
+        img: f0_4,
+        value: '12.1%'
+      },
+      {
+        img: f0_5,
+        value: '9.7%'
+      }
+    ]
   },
   {
-    area:  '1舍2层',
-    imageUrl: defaultFecesImg2,
-    captureTime: '2026-05-15 13:28:15',
-    imageSize:  '1920x1080',
-    result: {
-      type:  '5.7%',
-    }
+    area: '1舍2层',
+    items: [
+      {
+        img: f1_0,
+        value: '12.2%'
+      },
+      {
+        img: f1_1,
+        value: '15.6%'
+      },
+      {
+        img: f1_2,
+        value: '10.3%'
+      },
+      {
+        img: f1_3,
+        value: '13.8%'
+      },
+      {
+        img: f1_4,
+        value: '15.9%'
+      },
+      {
+        img: f1_5,
+        value: '14.1%'
+      }
+    ]
   },
   {
     area: '1舍3层',
-    imageUrl: defaultFecesImg3,
-    captureTime: '2026-05-15 13:30:45',
-    imageSize:  '1920x1080',
-    result: {
-      type:  '10.4%',
-    }
+    items: [
+      {
+        img: f2_0,
+        value: '10.4%'
+      },
+      {
+        img: f2_1,
+        value: '9.8%'
+      },
+      {
+        img: f2_2,
+        value: '11.5%'
+      },
+      {
+        img: f2_3,
+        value: '13.5%'
+      },
+      {
+        img: f2_4,
+        value: '12.6%'
+      },
+      {
+        img: f2_5,
+        value: '10.9%'
+      }
+    ]
   },
   {
     area: '1舍4层',
-    imageUrl: defaultFecesImg4,
-    captureTime: '2026-05-15 13:32:20',
-    imageSize: '1920x1080',
-    result: {
-      type:  '25.3%',
-    }
+    items: [
+      {
+        img: f3_0,
+        value: '25.3%'
+      },
+      {
+        img: f3_1,
+        value: '28.1%'
+      },
+      {
+        img: f3_2,
+        value: '21.4%'
+      },
+      {
+        img: f3_3,
+        value: '23.8%'
+      },
+      {
+        img: f3_4,
+        value: '24.1%'
+      },
+      {
+        img: f3_5,
+        value: '18.9%'
+      }
+    ]
   }
 ])
+// 点击图片查看
+// const handleImageClick = (imageUrl, index) => {
+//   console.log(`查看设备${index + 1}大图: `, imageUrl)
+//   // 可以在这里添加图片预览逻辑
+// }
+
+// 当前轮播到的张数
+const currentIndex = ref(Array(fecesDevices.value.length).fill(0))
+
 
 // 获取状态图标
 const getStatusIcon = (status) => {
@@ -334,6 +542,11 @@ const goBack = () => {
 
 <style lang="scss" scoped>
 @import '@/assets/scss/index.scss';
+
+.image-swiper {
+  width: 100%;
+  height: 100%;
+}
 
 .Big {
   background: linear-gradient(to bottom, #0a1628, #0d1e35);
@@ -643,26 +856,38 @@ const goBack = () => {
   filter: hue-rotate(180deg) saturate(3);
 }
 
+
+
 .audio-placeholder,
 .image-placeholder {
   width: 100%;
-  height: 100%;
+  height: 230px; /* 保证占满空白区域 */
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  gap: 10px;
-  background: rgba(0, 0, 0, 0.3);
+  align-items: center;
+  background: rgba(0,0,0,0.2);
   border-radius: 6px;
-  border: 2px dashed rgba(0, 215, 233, 0.2);
+  //width: 100%;
+  //height: 100%;
+  //display: flex;
+  //flex-direction: column;
+  //align-items: center;
+  //justify-content: center;
+  //gap: 10px;
+  //background: rgba(0, 0, 0, 0.3);
+  //border-radius: 6px;
+  //border: 2px dashed rgba(0, 215, 233, 0.2);
 }
 
+.audio-placeholder,
 .placeholder-icon {
   font-size: 36px;
   opacity: 0.3;
   animation: pulse 2s infinite;
 }
 
+
+.audio-placeholder,
 .placeholder-text {
   color: #4a9eff;
   font-size: 12px;
@@ -680,15 +905,17 @@ const goBack = () => {
 }
 
 /* ========== 检测图片 ========== */
-.image-wrapper {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
+.feces-frame {
+  width: 100%;
+  height: 250px; /* 可以根据实际调整 */
   overflow: hidden;
   border-radius: 6px;
-  min-height:250px;
+  margin-top: 5px;
+}
+
+.image-swiper {
+  width: 100%;
+  height: 100%;
 }
 
 .detection-image {
