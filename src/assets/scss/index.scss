@@ -1,0 +1,230 @@
+.app{
+  background-color: #0f1325;
+}
+#index {
+  color: #d3d6dd;
+  width: 1920px;
+  height: 1080px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: left top;
+  background-color:#072ef2;
+  .bg {
+    width: 100%;
+    height: 100%;
+    padding: 16px 16px 0 16px;
+    background-image: url('../../assets/pageBg.png');
+    background-size: cover;
+    background-position: center center;
+
+  }
+
+  .bgscore {
+    width: 100%;
+    height: 100%;
+    padding: 16px 16px 0 16px;
+    background-size: cover;
+    background-position: center center;
+    background:  linear-gradient(to bottom, #14231E, #14231E);
+  }
+  .host-body {
+    .dv-dec-10,
+    .dv-dec-10-s {
+      width: 34%;
+      height: 5px;
+    }
+    .dv-dec-10-s {
+      transform: rotateY(180deg);
+      width: 100%;
+    }
+    .dv-dec-8 {
+      width: 200px;
+      height: 50px;
+    }
+    .title {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      text-align: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      width: 450px;
+      .title-text {
+        font-family: 'Arial';
+        font-size: 30px;
+        position: absolute;
+        top: 3%;
+        //left: 50%;
+        //transform: translate(-50%);
+      }
+
+      .dv-dec-6 {
+        position: absolute;
+        bottom: -30px;
+        left: 50%;
+        width: 250px;
+        height: 8px;
+        transform: translate(-50%);
+      }
+    }
+
+    // 第二行
+    .aside-width {
+      width: 40%;
+    }
+    .react-r-s,
+    .react-l-s {
+      background-color: #15595e;
+    }
+
+    // 平行四边形
+    .react-right {
+      &.react-l-s {
+        text-align: right;
+        width: 500px;
+      }
+      font-size: 18px;
+      width: 300px;
+      line-height: 50px;
+      text-align: center;
+      transform: skewX(-45deg);
+
+      .react-after {
+        position: absolute;
+        right: -25px;
+        top: 0;
+        height: 50px;
+        width: 50px;
+        background-color: #15595e;
+        transform: skewX(45deg);
+      }
+
+      .text {
+        display: inline-block;
+        transform: skewX(45deg);
+      }
+    }
+
+    .react-left {
+      &.react-l-s {
+        width: 500px;
+        text-align: left;
+      }
+      font-size: 18px;
+      width: 300px;
+      height: 50px;
+      line-height: 50px;
+      text-align: center;
+      transform: skewX(45deg);
+      background-color: #0f1325;
+
+      .react-before {
+        position: absolute;
+        left: -25px;
+        top: 0;
+        height: 50px;
+        width: 50px;
+        background-color: #0f1325;
+        transform: skewX(-45deg);
+      }
+
+      .text {
+        display: inline-block;
+        transform: skewX(-45deg);
+      }
+    }
+
+    .body-box {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+
+      //下方区域的布局
+      .content-box {
+        display: grid;
+        grid-template-columns: 3fr 5fr 3fr;
+        .box-inner{
+          display: grid;
+          grid-template-rows: 140px 1fr;
+          .boxcenter-inner{
+            display: grid;
+            grid-template-rows: 140px 1fr;
+          }
+          .boxcenter-inner3{
+            display: grid;
+            grid-template-rows: 140px 0fr;
+          }
+          //margin-top: 10px;
+        }
+
+        .box-inner-right{
+          display: grid;
+          grid-template-rows: 150px 0fr;
+        .boxcenter-inner{
+          display: grid;
+          grid-template-rows: 140px 0fr;
+        }
+          //margin-top: 10px;
+        }
+        .content-bottom {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr); /* Create four columns with equal width */
+          grid-gap: 2%; /* Optional: set gap between the columns */
+          margin-left: auto; /* 这将使得容器居中对齐 */
+          margin-right: auto;
+          box-sizing: border-box; /* 确保内边距和边框不会增加容器的宽度 */
+        }
+      }
+      .content-bot {
+        display: grid;
+        .content-bot-title {
+          display: flex;
+          justify-content: center; /* 水平居中 */
+          align-items: center; /* 垂直居中 */
+          gap: 1%; /* 设置元素之间的间隙为0 */
+        }
+
+        .content-bot-title h3 {
+          margin: 0; /* 移除h3的默认外边距 */
+        }
+
+        .content-bottom {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr); /* Create four columns with equal width */
+          grid-gap: 10px; /* Optional: set gap between the columns */
+          margin-left: auto; /* 这将使得容器居中对齐 */
+          margin-right: auto;
+          box-sizing: border-box; /* 确保内边距和边框不会增加容器的宽度 */
+        }
+      }
+      // 底部数据
+      .bototm-box {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(2, 50%);
+      }
+    }
+  }
+
+  .button-link {
+    border: none;          /* 移除边框 */
+    background: none;      /* 移除背景 */
+    color: rgb(67, 196, 236);           /* 设置文字颜色为蓝色 */
+    text-decoration: none; /* 下划线，使其看起来像链接 */
+    cursor: pointer;       /* 鼠标悬停时显示指针，表示可点击 */
+    padding: 0;            /* 移除内边距 */
+    font: inherit;         /* 继承字体样式 */
+    font-size: 1.3em;
+  }
+
+  .button-link:hover,
+  .button-link:focus {
+    text-decoration: underline; /* 鼠标悬停或聚焦时移除下划线 */
+  }
+}
+.boxcenter-light{
+  display: grid;
+  grid-template-rows:450px 340px 1fr;
+}
